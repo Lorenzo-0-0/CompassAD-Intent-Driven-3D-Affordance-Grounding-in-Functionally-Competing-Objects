@@ -56,7 +56,7 @@
   <img src="./images/method.png" alt="CompassNet architecture" width="88%" />
 </p>
 
-**Overall architecture of CompassNet.** Given a multi-object point cloud and a natural-language query, Uni3D and RoBERTa produce per-point and text features. **Instance-bounded Cross Injection (ICI)** confines region–language interaction within each instance via (i) instance-bounded grouping, (ii) region-language cross-attention with a learnable background token, and (iii) gated propagation back to points — preventing cross-object semantic leakage by construction. **Bi-Level Contrastive Refinement (BCR)** adds two training-only contrastive losses: *TG-Softmax* ranks the in-object region that best matches the intent, while *TP-HardNeg* suppresses high-scoring negatives on confusable surfaces. BCR adds no parameters or computation at inference.
+**Overall architecture of CompassNet.** Given a multi-object point cloud and a natural-language query, Uni3D and RoBERTa produce per-point features and text tokens. **Instance-bounded Cross Injection (ICI)** confines group-language alignment within each instance via (i) instance-bounded grouping, (ii) group-language cross-attention with a learnable background token, and (iii) gated group-to-point propagation, which prevents cross-object semantic leakage by construction. **Bi-level Contrastive Refinement (BCR)** adds two training-only contrastive losses: *TG-Softmax* ranks the in-object groups best matching the intent, while *TP-HardNeg* suppresses high-scoring negatives on confusable surfaces. BCR adds no parameters or computation at inference.
 
 ---
 
