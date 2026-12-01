@@ -65,15 +65,13 @@
 If you find CompassAD useful in your research, please consider citing:
 
 ```bibtex
-@article{Li2026CompassAD,
+@inproceedings{Li2027CompassAD,
   title          = {CompassAD: Intent-Driven 3D Affordance Grounding in Functionally Competing Objects},
   author         = {Li, Jingliang and Jia, Jindou and An, Tuo and Zhou, Chuhao and
                     Chen, Xiangyu and Shan, Shilin and Ma, Boyu and Lyu, Bofan and
                     Li, Gen and Yang, Jianfei},
-  year           = {2026},
-  eprint         = {2604.02060},
-  archivePrefix  = {arXiv},
-  primaryClass   = {cs.CV}
+  booktitle      = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year           = {2027}
 }
 ```
 
