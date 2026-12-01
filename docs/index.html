@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -73,349 +73,375 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" />
-<link rel="stylesheet" href="styles.css?v=2" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap" />
+<link rel="stylesheet" href="styles.css?v=3" />
 </head>
 
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="compass-mark" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="13.5" fill="none" stroke="#668bab" stroke-width="3" />
+      <g transform="rotate(38 16 16)">
+        <path d="M16 6.2 20 16h-8z" fill="#c4510b" stroke="#c4510b" stroke-width="1" stroke-linejoin="round" />
+        <path d="M16 25.8 12 16h8z" fill="#8b80a0" stroke="#8b80a0" stroke-width="1" stroke-linejoin="round" />
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-<header class="topbar" id="topbar" aria-label="Sections">
-  <div class="topbar-inner">
-    <a class="topbar-brand" href="#top">Compass<span>AD</span></a>
-    <nav class="topbar-nav">
-      <a href="#abstract">Abstract</a>
-      <a href="#task">Task</a>
-      <a href="#method">Method</a>
-      <a href="#benchmark">Benchmark</a>
-      <a href="#results">Results</a>
-      <a href="#robot">Robot</a>
-      <a href="#bibtex">BibTeX</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="CompassAD, back to top"><svg class="mark" aria-hidden="true"><use href="#compass-mark" /></svg><span>CompassAD</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Page sections">
+      <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#robot">Real Robot</a><a href="#outlook">Outlook</a><a href="#citation">Citation</a>
     </nav>
+    <a class="nav-github" href="https://github.com/Lorenzo-0-0/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects" target="_blank" rel="noopener">GitHub</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </div>
 </header>
 
-<header class="hero" id="top">
-  <div class="logos">
-    <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener"><img class="logo-ntu" src="assets/logo-ntu-trim.png" width="459" height="164" alt="Nanyang Technological University, Singapore" /></a>
-    <span class="divider" aria-hidden="true"></span>
-    <a href="https://marsyang.site/" target="_blank" rel="noopener"><img class="logo-mars" src="assets/logo-marslab-trim.png" width="800" height="272" alt="MARS Lab" /></a>
-  </div>
+<main id="top">
 
-  <h1 class="title">
-    <span class="wordmark">Compass<span>AD</span></span><span class="sr-only">: </span>
-    <span class="subtitle">Intent-Driven 3D Affordance Grounding in Functionally Competing Objects</span>
-  </h1>
+  <section class="hero">
+    <div class="container hero-copy">
+      <p class="venue-chip">AAAI 2027</p>
+      <div class="hero-wordmark" aria-label="CompassAD"><svg class="mark" aria-hidden="true"><use href="#compass-mark" /></svg><span>Compass<span class="wordmark-accent">AD</span></span></div>
+      <h1>Intent-Driven 3D Affordance Grounding in Functionally Competing Objects</h1>
+      <p class="hero-lead">Objects can share an affordance. The intent decides which one to use.</p>
 
-  <p class="venue">AAAI 2027</p>
+      <p class="authors" aria-label="Authors">
+        <span class="author-row">
+          <span class="author-item"><a href="https://jingliangli.com/" target="_blank" rel="noopener">Jingliang Li</a></span>
+          <span class="author-item"><a href="https://jiajindou.github.io/" target="_blank" rel="noopener">Jindou Jia</a></span>
+          <span class="author-item"><a href="https://morpheus-an.github.io/" target="_blank" rel="noopener">Tuo An</a></span>
+          <span class="author-item"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=dzp5JpMAAAAJ" target="_blank" rel="noopener">Chuhao Zhou</a></span>
+          <span class="author-item"><a href="https://scholar.google.com/citations?user=wEV8pmkAAAAJ" target="_blank" rel="noopener">Xiangyu Chen</a></span>
+        </span>
+        <span class="author-row">
+          <span class="author-item"><a href="https://shanshilin.github.io/" target="_blank" rel="noopener">Shilin Shan</a></span>
+          <span class="author-item"><a href="https://ma-boyu.github.io/" target="_blank" rel="noopener">Boyu Ma</a></span>
+          <span class="author-item">Bofan Lyu</span>
+          <span class="author-item"><a href="https://reagan1311.github.io/" target="_blank" rel="noopener">Gen Li</a><sup>†</sup></span>
+          <span class="author-item"><a href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang</a><sup>†</sup></span>
+        </span>
+      </p>
+      <p class="author-note">MARS Lab, Nanyang Technological University, Singapore · <sup>†</sup>Corresponding authors</p>
 
-  <p class="authors">
-    <a href="https://jingliangli.com/" target="_blank" rel="noopener">Jingliang Li</a>,
-    <a href="https://jiajindou.github.io/" target="_blank" rel="noopener">Jindou Jia</a>,
-    <a href="https://morpheus-an.github.io/" target="_blank" rel="noopener">Tuo An</a>,
-    <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=dzp5JpMAAAAJ" target="_blank" rel="noopener">Chuhao Zhou</a>,
-    <a href="https://scholar.google.com/citations?user=wEV8pmkAAAAJ" target="_blank" rel="noopener">Xiangyu Chen</a>,
-    <a href="https://shanshilin.github.io/" target="_blank" rel="noopener">Shilin Shan</a>,
-    <a href="https://ma-boyu.github.io/" target="_blank" rel="noopener">Boyu Ma</a>,
-    <span class="name">Bofan Lyu</span>,
-    <a href="https://reagan1311.github.io/" target="_blank" rel="noopener">Gen Li<sup>†</sup></a>,
-    <a href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang<sup>†</sup></a>
-  </p>
-  <p class="affil"><span class="org">MARS Lab, Nanyang Technological University, Singapore</span><span class="sep" aria-hidden="true">·</span><span><sup>†</sup>&#8202;Corresponding authors</span></p>
+      <div class="hero-affiliations" aria-label="Institutions">
+        <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener"><img class="aff-ntu" src="assets/logo-ntu-trim.png" width="459" height="164" alt="Nanyang Technological University, Singapore" /></a>
+        <a href="https://marsyang.site/" target="_blank" rel="noopener"><img class="aff-mars" src="assets/logo-marslab-trim.png" width="800" height="272" alt="MARS Lab" /></a>
+      </div>
 
-  <nav class="links" aria-label="Paper links">
-    <a class="btn" href="https://arxiv.org/pdf/2604.02060" target="_blank" rel="noopener">Paper</a>
-    <a class="btn" href="https://arxiv.org/abs/2604.02060" target="_blank" rel="noopener">arXiv</a>
-    <a class="btn" href="https://github.com/Lorenzo-0-0/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects" target="_blank" rel="noopener">Code</a>
-    <span class="btn btn--soon" aria-disabled="true" title="The dataset will be released soon">Dataset<small>soon</small></span>
-    <a class="btn" href="#bibtex">BibTeX</a>
-  </nav>
+      <div class="hero-actions">
+        <a class="button" href="https://arxiv.org/abs/2604.02060" target="_blank" rel="noopener" title="Read the paper on arXiv"><svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" /><path d="M14 3v6h6M8 13h8M8 17h6" /></svg><span>Paper</span></a>
+        <a class="button" href="https://github.com/Lorenzo-0-0/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.1c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z" /></svg><span>Code</span></a>
+        <span class="button disabled" aria-disabled="true" title="The dataset will be released soon"><svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg><span>Dataset</span><span class="button-note">Soon</span></span>
+        <a class="button" href="#citation"><svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3v1c0 1.7-1 3-3 3.5M19 7h-3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3v1c0 1.7-1 3-3 3.5" /></svg><span>BibTeX</span><span aria-hidden="true">↓</span></a>
+      </div>
 
-  <figure class="fig fig--teaser wide">
-    <a href="assets/fig/teaser.webp" target="_blank" rel="noopener" title="Open full resolution">
-      <img src="assets/fig/teaser.webp" srcset="assets/fig/teaser-1200.webp 1200w, assets/fig/teaser.webp 2395w" sizes="(max-width: 760px) 100vw, 1120px" width="2395" height="1207" fetchpriority="high" decoding="async" alt="Six intent-driven queries over two compositions, a knife and scissors on the left and a bicycle and a motorcycle on the right, each with the predicted affordance region in red; the centre panel lists the benchmark size and shows the real-robot setup." />
-    </a>
-    <figcaption><b>Figure 1.</b> The proposed task of intent-driven confusable affordance grounding. Given a multi-object point cloud and a natural language query describing an intended action, the goal is to predict a per-point affordance mask. The same composition can yield different targets depending on the query intent.</figcaption>
-  </figure>
-</header>
-
-<main>
-
-<section class="section" id="abstract">
-  <div class="measure">
-    <h2>Abstract</h2>
-    <p>When told to “cut the cake,” a robot must choose the knife over nearby scissors, despite both objects affording the same cutting function. In real-world scenes, multiple objects may share identical affordances, yet only one is appropriate under the given task context. We call such cases <em>confusing pairs</em>. However, existing 3D affordance methods largely sidestep this challenge by evaluating isolated single objects, often with explicit category names provided in the query.</p>
-    <p>We formalize <strong>Intent-Driven Confusable Affordance Grounding</strong>, a new 3D affordance setting that requires predicting a per-point affordance mask on the correct object within a multi-object point cloud, conditioned on implicit natural language intent, with abstention required when no object qualifies. To study this problem, we construct <strong>CompassAD</strong>, the first benchmark centered on implicit intent in confusing multi-object compositions. It comprises 30 confusing object pairs spanning 16 affordance types, 6,422 compositions, and 88K+ query-answer pairs.</p>
-    <p>We propose <strong>CompassNet</strong>, which couples two dedicated modules along a shared instance–group–point hierarchy. Instance-bounded Cross Injection (ICI) constrains language–geometry alignment within object boundaries to prevent cross-object semantic leakage. Bi-level Contrastive Refinement (BCR) adds training-only objectives at the group and point levels, sharpening distinctions between target and confusable surfaces at no extra inference cost. CompassNet outperforms all adapted baselines on both seen and unseen queries, and we further deploy it on a real robotic manipulator, which grasps the intended object given only an implicit instruction.</p>
-  </div>
-</section>
-
-<section class="section" id="task">
-  <div class="measure">
-    <h2>Task</h2>
-    <p>A composition in CompassAD is a multi-object point cloud that approximates the local clutter of a real-world workspace. It contains one confusing pair (two object categories that share a target affordance) and up to two distractor objects. Given the point cloud <math><mi>𝒫</mi></math> and a natural language query <math><mi>𝒬</mi></math> that describes the user’s intent without naming any object, a model <math><msub><mi>f</mi><mi>θ</mi></msub></math> predicts a per-point affordance probability map</p>
-    <div class="eq">
-      <math display="block">
-        <mrow>
-          <mover accent="true"><mi>𝒚</mi><mo>^</mo></mover>
-          <mo>=</mo>
-          <msub><mi>f</mi><mi>θ</mi></msub>
-          <mo stretchy="false">(</mo><mi>𝒫</mi><mo separator="true">,</mo><mi>𝒬</mi><mo stretchy="false">)</mo>
-          <mo>∈</mo>
-          <msup><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><mi>N</mi></msup>
-          <mo>.</mo>
-        </mrow>
-      </math>
-      <span class="eq-no">(1)</span>
+      <figure id="overview">
+        <a class="zoom overview-figure" href="assets/fig/teaser.webp" target="_blank" rel="noopener" title="Open full resolution">
+          <img src="assets/fig/teaser.webp" srcset="assets/fig/teaser-1200.webp 1200w, assets/fig/teaser.webp 2395w" sizes="(max-width: 800px) 100vw, 1600px" width="2395" height="1207" fetchpriority="high" decoding="async" alt="Six intent-driven queries over two compositions, a knife and scissors on the left and a bicycle and a motorcycle on the right, each with the predicted affordance region in red; the centre panel lists the benchmark size and shows the real-robot setup." />
+        </a>
+        <figcaption class="overview-caption"><b>Figure 1.</b> Given a multi-object point cloud and a natural language query describing an intended action, the goal is to predict a per-point affordance mask. The same composition can yield different targets depending on the query intent.</figcaption>
+      </figure>
     </div>
-    <p>The ground truth depends on the query, so two different queries over the same composition can mark different objects. Negative queries, which no object in the composition can satisfy, have an empty ground truth, and the model must abstain. The task therefore asks the model both to identify the object the query refers to and to localize the affordance region on its surface.</p>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="method">
-  <div class="measure">
-    <h2>Method</h2>
-    <p>The composition and the query are encoded with Uni3D and RoBERTa into per-point features and text tokens. CompassNet is designed around the two ambiguities that arise in CompassAD, namely which object the query refers to among functionally competing instances, and where the affordance lies in the presence of confusable surfaces. ICI resolves the first and BCR the second.</p>
-  </div>
+  <section class="section chapter" id="motivation" aria-labelledby="motivation-title">
+    <div class="container chapter-inner">
+      <div class="chapter-heading"><p class="eyebrow">01 / Motivation</p><span class="chapter-topic">Functionally competing objects</span></div>
+      <div class="motivation-layout">
+        <div class="motivation-copy">
+          <h2 id="motivation-title">Two objects can cut.<span class="accent">Only one fits the intent.</span></h2>
+          <p class="lead">When told to “cut the cake,” a robot must choose the knife over nearby scissors, despite both objects affording the same cutting function.</p>
+          <p>In real-world scenes, multiple objects may share identical affordances, yet only one is appropriate under the given task context. We call such cases confusing pairs. Existing 3D affordance methods largely sidestep this challenge by evaluating isolated single objects, often with explicit category names in the query.</p>
+          <div class="takeaway"><span class="label">The task</span><p>Predict a per-point affordance mask on the correct object from implicit intent, and abstain when no object qualifies.</p></div>
+        </div>
 
-  <figure class="fig wide">
-    <a href="assets/fig/method.webp" target="_blank" rel="noopener" title="Open full resolution">
-      <img src="assets/fig/method.webp" srcset="assets/fig/method-1200.webp 1200w, assets/fig/method.webp 2362w" sizes="(max-width: 760px) 100vw, 1120px" width="2362" height="1137" loading="lazy" decoding="async" alt="Architecture of CompassNet. Point cloud and text encoders feed Instance-bounded Cross Injection, with instance-bounded grouping, group-language cross-attention and gated group-to-point propagation, followed by a decoder; below, Bi-level Contrastive Refinement applies TG-Softmax and TP-HardNeg during training only." />
-    </a>
-    <figcaption><b>Figure 3.</b> Overall architecture of CompassNet. ICI confines group-language alignment within each instance via Step 1 instance-bounded grouping, Step 2 group-language cross-attention with a learnable background token, and Step 3 gated group-to-point propagation. BCR adds two training-only contrastive losses, where TG-Softmax ranks the in-object groups best matching the intent and TP-HardNeg suppresses high-scoring negatives on confusable surfaces.</figcaption>
-  </figure>
-
-  <div class="method-cols wide">
-    <div class="module module--ici">
-      <h3>Instance-bounded Cross Injection</h3>
-      <p>Standard cross-modal fusion processes the composition as a single point set, so text cues can attach to any geometrically plausible surface, including those of competing objects that share the queried affordance. ICI enforces object boundaries as a precondition and computes cross-modal attention within each instance.</p>
-      <ol class="steps">
-        <li>
-          <span class="k">Step 1</span>
-          <h4>Instance-bounded grouping</h4>
-          <p>Radius-graph connected components assign each point an instance label. Farthest-point sampling selects group centers inside each instance, so no group crosses an object boundary.</p>
-        </li>
-        <li>
-          <span class="k">Step 2</span>
-          <h4>Group-language cross-attention</h4>
-          <p>Group tokens attend to the text tokens and a learnable background token. Under a negative query, attention can route to this token instead of a semantic one, which allows CompassNet to predict an empty mask.</p>
-        </li>
-        <li>
-          <span class="k">Step 3</span>
-          <h4>Gated group-to-point propagation</h4>
-          <p>Each point pools from its three nearest enhanced groups by inverse-distance interpolation. A multiplicative gate lets language re-weight existing point features rather than inject activations of its own, so the prediction stays anchored in geometry.</p>
-        </li>
-      </ol>
+        <div class="task-card">
+          <span class="label">One scene, three intents</span>
+          <h3>The query decides the target</h3>
+          <p class="task-scene">A knife and scissors among distractors. Queries from Figure 1, none of them naming an object.</p>
+          <ul class="intents">
+            <li><q>To prepare thin vegetable slices for a salad, which object’s area should you rely on?</q><span class="target">Knife blade</span></li>
+            <li><q>You are working on a craft project and need to neatly cut colored paper, which object’s area do you use?</q><span class="target">Scissors blade</span></li>
+            <li><q>You want to play a short melody for fun, which object’s area should you use to play music?</q><span class="target none">No object</span></li>
+          </ul>
+          <div class="task-eq">
+            <math display="block" aria-label="y hat equals f theta of P and Q, in zero to one to the N">
+              <mrow>
+                <mover accent="true"><mi>𝒚</mi><mo>^</mo></mover>
+                <mo>=</mo>
+                <msub><mi>f</mi><mi>θ</mi></msub>
+                <mo stretchy="false">(</mo><mi>𝒫</mi><mo separator="true">,</mo><mi>𝒬</mi><mo stretchy="false">)</mo>
+                <mo>∈</mo>
+                <msup><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><mi>N</mi></msup>
+              </mrow>
+            </math>
+            <p>A per-point affordance probability for each of the <i>N</i> points of the composition. The ground truth is empty when no object can satisfy the query.</p>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="module module--bcr">
-      <h3>Bi-level Contrastive Refinement</h3>
-      <p>ICI reduces cross-instance leakage but does not rank the in-object groups for the query, nor flag points still activated on confusable surfaces. BCR closes these gaps with two contrastive losses that share a global text vector and are used only in training.</p>
-      <ol class="steps">
-        <li>
-          <span class="k">Group level</span>
-          <h4>TG-Softmax</h4>
-          <p>Ranks the in-object groups by their affinity to the query in a single softmax, with a soft target that rewards the groups whose points are most densely affordance-positive.</p>
-        </li>
-        <li>
-          <span class="k">Point level</span>
-          <h4>TP-HardNeg</h4>
-          <p>Takes points on wrong-object surfaces and on same-object non-affordance regions as negatives, and enforces a margin between every affordance point and the smooth maximum of the negatives.</p>
-        </li>
-      </ol>
-      <p class="note">BCR is dropped at inference and adds no parameters or computation to the deployed model.</p>
+  <section class="section chapter tinted" id="method" aria-labelledby="method-title">
+    <div class="container chapter-inner">
+      <div class="chapter-heading"><p class="eyebrow">02 / Method</p><span class="chapter-topic">CompassNet</span></div>
+      <div class="section-head">
+        <h2 id="method-title">Keep language inside each object.<br>Sharpen the confusable surfaces.</h2>
+        <p>CompassNet couples Instance-bounded Cross Injection (ICI) with training-only Bi-level Contrastive Refinement (BCR) along a shared instance–group–point hierarchy.</p>
+      </div>
+      <figure class="paper-figure">
+        <a class="zoom" href="assets/fig/method.webp" target="_blank" rel="noopener" title="Open full resolution">
+          <img src="assets/fig/method.webp" srcset="assets/fig/method-1200.webp 1200w, assets/fig/method.webp 2362w" sizes="(max-width: 800px) 100vw, 1600px" width="2362" height="1137" loading="lazy" decoding="async" alt="Architecture of CompassNet. Point cloud and text encoders feed Instance-bounded Cross Injection, with instance-bounded grouping, group-language cross-attention and gated group-to-point propagation, followed by a decoder; below, Bi-level Contrastive Refinement applies TG-Softmax and TP-HardNeg during training only." />
+        </a>
+        <figcaption><b>Figure 3.</b> Overall architecture of CompassNet. ICI confines group-language alignment within each instance in three steps; BCR adds two training-only contrastive losses, where TG-Softmax ranks the in-object groups best matching the intent and TP-HardNeg suppresses high-scoring negatives on confusable surfaces.</figcaption>
+      </figure>
+      <div class="method-notes">
+        <div class="notes-group notes-ici">
+          <p class="group-title">Instance-bounded Cross Injection<span>Aligns language with geometry inside object boundaries</span></p>
+          <div class="notes-row">
+            <article><span>01 / Group</span><h3>Instance-bounded grouping</h3><p>Radius-graph components label each instance, and group centers are sampled inside it, so no group crosses an object boundary.</p></article>
+            <article><span>02 / Attend</span><h3>Group-language cross-attention</h3><p>Groups attend to the text and a learnable background token, which lets the model return an empty mask for negative queries.</p></article>
+            <article><span>03 / Propagate</span><h3>Gated propagation</h3><p>Each point pools its three nearest groups. A multiplicative gate re-weights point features instead of injecting new activations.</p></article>
+          </div>
+        </div>
+        <div class="notes-group notes-bcr">
+          <p class="group-title">Bi-level Contrastive Refinement<span>Training only, no cost at inference</span></p>
+          <div class="notes-row">
+            <article><span>04 / Rank</span><h3>TG-Softmax</h3><p>Groups of the same instance compete in one softmax, with a soft target that favors the most affordance-dense groups.</p></article>
+            <article><span>05 / Suppress</span><h3>TP-HardNeg</h3><p>A margin separates affordance points from the hardest negatives on wrong objects and non-affordance regions.</p></article>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="benchmark">
-  <div class="measure">
-    <h2>Benchmark</h2>
-    <p>At the core of CompassAD is the confusing pair: two object categories that share at least one target affordance and are functionally interchangeable under it, such as a knife and scissors for cutting or a skateboard and a surfboard for riding. Thirty pairs spanning 16 affordance types are curated from synthetic CAD models and real-world scans. Each composition places one pair alongside up to two distractors that do not share its target affordance, with randomized placement and permuted slots to prevent positional, scale, or contextual shortcuts.</p>
-    <p>Queries are generated with GPT from two templates, affordance-relevant positives and affordance-absent negatives, and neither may name an object category. Every query passes an automatic filter, independent review by six trained annotators, and a check in which GPT must recover the intended target from the query alone. Results are reported on Test-Seen and on Test-Unseen, which holds out query phrasings that never appear in training.</p>
-  </div>
-
-  <dl class="stats wide">
-    <div><dt>Confusing pairs</dt><dd>30</dd></div>
-    <div><dt>Affordance types</dt><dd>16</dd></div>
-    <div><dt>Object categories</dt><dd>105</dd></div>
-    <div><dt>Object instances</dt><dd>19,253</dd></div>
-    <div><dt>Compositions</dt><dd>6,422</dd></div>
-    <div><dt>Queries</dt><dd>87,964</dd></div>
-  </dl>
-
-  <figure class="fig wide">
-    <a href="assets/fig/dataset.webp" target="_blank" rel="noopener" title="Open full resolution">
-      <img src="assets/fig/dataset.webp" srcset="assets/fig/dataset-1200.webp 1200w, assets/fig/dataset.webp 2954w" sizes="(max-width: 760px) 100vw, 1120px" width="2954" height="1159" loading="lazy" decoding="async" alt="Statistics of CompassAD: word clouds of affordance concepts and object categories, a sunburst of confusing pairs grouped by affordance, a donut chart of the 19,253 object instances by source dataset, and an affordance by object co-occurrence matrix." />
-    </a>
-    <figcaption><b>Figure 2.</b> Overview of the CompassAD benchmark. (a) Affordance concept distribution. (b) Object category distribution. (c) Hierarchy of confusing pairs grouped by target affordance type. (d) Source breakdown of the collected 3D object instances. (e) Confusion matrix between affordance and object categories, highlighting the many-to-many nature of real-world affordances.</figcaption>
-  </figure>
-</section>
-
-<section class="section" id="results">
-  <div class="measure">
-    <h2>Results</h2>
-    <p>We compare against seven representative baselines, all retrained on CompassAD with identical splits and training settings, and report aIoU, AUC, SIM and MAE. CompassNet outperforms every baseline on both splits. On Test-Seen it surpasses the previous state of the art, GLANCE, by 4.02 aIoU and achieves the best score on every metric, and the advantage carries over to the harder Test-Unseen split (+3.54 aIoU).</p>
-  </div>
-
-  <figure class="tbl">
-    <figcaption><b>Table 1.</b> Main results on CompassAD. All methods are trained and evaluated under the same setup. Best in bold, second-best underlined. aIoU is the primary metric.</figcaption>
-    <div class="tbl-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Method</th><th scope="col">aIoU <span class="dir">↑</span></th><th scope="col">AUC <span class="dir">↑</span></th><th scope="col">SIM <span class="dir">↑</span></th><th scope="col">MAE <span class="dir">↓</span></th></tr>
-        </thead>
-        <tbody>
-          <tr class="split"><td colspan="5">Test-Seen</td></tr>
-          <tr><td>3D-SPS<span class="vt">CVPR 2022</span></td><td>5.23</td><td>64.7</td><td>0.158</td><td>0.096</td></tr>
-          <tr><td>ReferTrans<span class="vt">NeurIPS 2021</span></td><td>5.81</td><td>66.3</td><td>0.171</td><td>0.093</td></tr>
-          <tr><td>ReLA<span class="vt">CVPR 2023</span></td><td>6.47</td><td>68.9</td><td>0.193</td><td>0.091</td></tr>
-          <tr><td>IAGNet<span class="vt">ICCV 2023</span></td><td>7.64</td><td>72.4</td><td>0.214</td><td>0.086</td></tr>
-          <tr><td>GREAT<span class="vt">CVPR 2025</span></td><td>9.23</td><td>75.7</td><td>0.237</td><td>0.082</td></tr>
-          <tr><td>PointRefer<span class="vt">CVPR 2024</span></td><td>10.52</td><td>79.3</td><td>0.260</td><td>0.079</td></tr>
-          <tr><td>GLANCE<span class="vt">ICCV 2025</span></td><td class="u">14.18</td><td class="u">87.5</td><td class="u">0.296</td><td class="u">0.077</td></tr>
-          <tr class="ours"><td>CompassNet (Ours)</td><td>18.20</td><td>89.2</td><td>0.368</td><td>0.061</td></tr>
-          <tr class="split"><td colspan="5">Test-Unseen</td></tr>
-          <tr><td>3D-SPS<span class="vt">CVPR 2022</span></td><td>4.12</td><td>61.8</td><td>0.136</td><td>0.099</td></tr>
-          <tr><td>ReferTrans<span class="vt">NeurIPS 2021</span></td><td>4.58</td><td>63.5</td><td>0.148</td><td>0.096</td></tr>
-          <tr><td>ReLA<span class="vt">CVPR 2023</span></td><td>5.06</td><td>65.7</td><td>0.167</td><td>0.094</td></tr>
-          <tr><td>IAGNet<span class="vt">ICCV 2023</span></td><td>6.07</td><td>68.4</td><td>0.186</td><td>0.089</td></tr>
-          <tr><td>GREAT<span class="vt">CVPR 2025</span></td><td>7.31</td><td>72.0</td><td>0.209</td><td>0.085</td></tr>
-          <tr><td>PointRefer<span class="vt">CVPR 2024</span></td><td>8.47</td><td>75.8</td><td>0.232</td><td>0.082</td></tr>
-          <tr><td>GLANCE<span class="vt">ICCV 2025</span></td><td class="u">11.82</td><td class="u">85.2</td><td class="u">0.268</td><td class="u">0.075</td></tr>
-          <tr class="ours"><td>CompassNet (Ours)</td><td>15.36</td><td>87.4</td><td>0.339</td><td>0.059</td></tr>
-        </tbody>
-      </table>
+  <section class="section chapter" id="benchmark" aria-labelledby="benchmark-title">
+    <div class="container chapter-inner">
+      <div class="chapter-heading"><p class="eyebrow">03 / Benchmark</p><span class="chapter-topic">The CompassAD dataset</span></div>
+      <div class="section-head">
+        <h2 id="benchmark-title">Thirty confusing pairs.<br>No object names in the queries.</h2>
+        <p>Every composition holds one confusing pair and up to two distractors. Every query states an intent, so the target has to be inferred.</p>
+      </div>
+      <figure class="paper-figure">
+        <a class="zoom" href="assets/fig/dataset.webp" target="_blank" rel="noopener" title="Open full resolution">
+          <img src="assets/fig/dataset.webp" srcset="assets/fig/dataset-1200.webp 1200w, assets/fig/dataset.webp 2954w" sizes="(max-width: 800px) 100vw, 1600px" width="2954" height="1159" loading="lazy" decoding="async" alt="Statistics of CompassAD: word clouds of affordance concepts and object categories, a sunburst of confusing pairs grouped by affordance, a donut chart of the 19,253 object instances by source dataset, and an affordance by object co-occurrence matrix." />
+        </a>
+        <figcaption><b>Figure 2.</b> (a) Affordance concept distribution. (b) Object category distribution. (c) Confusing pairs grouped by target affordance type. (d) Source breakdown of the 3D object instances. (e) Affordance–object co-occurrence, highlighting the many-to-many nature of real-world affordances.</figcaption>
+      </figure>
+      <div class="dataset-strip">
+        <div class="dataset-copy">
+          <h3>Built for controlled confusion</h3>
+          <p>Pairs come from synthetic CAD models and real-world scans across established 3D repositories. Distractors never share the pair’s target affordance, and randomized placement with permuted slots removes positional, scale and contextual shortcuts.</p>
+          <p>Queries are generated by GPT from two templates, for positives and for negatives, filtered automatically, verified by six trained annotators, and kept only if GPT can recover the target from the query alone.</p>
+          <div class="chips"><span>Test-Seen</span><span>Test-Unseen phrasings</span><span>Negative queries</span><span>Six annotators</span></div>
+        </div>
+        <div class="counts">
+          <div><strong>30</strong><span>confusing pairs</span></div>
+          <div><strong>16</strong><span>affordance types</span></div>
+          <div><strong>105</strong><span>object categories</span></div>
+          <div><strong>19,253</strong><span>object instances</span></div>
+          <div><strong>6,422</strong><span>compositions</span></div>
+          <div><strong>87,964</strong><span>intent queries</span></div>
+        </div>
+      </div>
     </div>
-  </figure>
+  </section>
 
-  <figure class="fig wide">
-    <a href="assets/fig/qualitative.webp" target="_blank" rel="noopener" title="Open full resolution">
-      <img src="assets/fig/qualitative.webp" srcset="assets/fig/qualitative-1200.webp 1200w, assets/fig/qualitative.webp 2399w" sizes="(max-width: 760px) 100vw, 1120px" width="2399" height="1554" loading="lazy" decoding="async" alt="Six queries, each shown as ground truth, CompassNet and GLANCE. Left: a desk chair and a bed under three intents. Right: knife and scissors, skateboard and surfboard, kettle and cup." />
-    </a>
-    <figcaption><b>Figure 4.</b> Qualitative comparison on CompassAD. Each triplet shows ground truth (GT), CompassNet (Ours) and GLANCE (SOTA). Left: the same composition queried with different intents activates different objects and regions (chair seat vs. bed surface), illustrating query-dependent disambiguation. Right: diverse confusing pairs (knife vs. scissors, skateboard vs. surfboard, kettle vs. cup). Red denotes higher affordance probability.</figcaption>
-  </figure>
-
-  <div class="measure">
-    <h3>Ablation</h3>
-    <p>Removing ICI causes the largest drop (−2.96 aIoU), which supports the view that cross-object semantic leakage is the dominant failure mode in multi-object affordance grounding and that instance-bounded grouping is the right way to contain it. BCR adds a smaller but consistent gain on top, with TG-Softmax and TP-HardNeg accounting for 0.92 and 0.58 aIoU.</p>
-  </div>
-
-  <figure class="tbl">
-    <figcaption><b>Table 2.</b> Ablation study on CompassNet (Test-Seen). Starting from the full model, we remove each module and its sub-components. All variants use identical training settings.</figcaption>
-    <div class="tbl-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Configuration</th><th scope="col">aIoU <span class="dir">↑</span></th><th scope="col">AUC <span class="dir">↑</span></th><th scope="col">SIM <span class="dir">↑</span></th><th scope="col">MAE <span class="dir">↓</span></th></tr>
-        </thead>
-        <tbody>
-          <tr class="ours"><td>CompassNet (Full)</td><td>18.20</td><td>89.2</td><td>0.368</td><td>0.061</td></tr>
-          <tr><td>Baseline (w/o ICI &amp; BCR)</td><td>13.80</td><td>87.2</td><td>0.290</td><td>0.079</td></tr>
-          <tr class="grp"><td>w/o ICI</td><td>15.24</td><td>87.8</td><td>0.311</td><td>0.073</td></tr>
-          <tr><td class="sub">w/o Background token</td><td>17.58</td><td>88.9</td><td>0.360</td><td>0.064</td></tr>
-          <tr><td class="sub">w/o Group relevance loss</td><td>17.26</td><td>88.6</td><td>0.352</td><td>0.066</td></tr>
-          <tr><td class="sub">w/o Gated propagation</td><td>16.93</td><td>88.5</td><td>0.343</td><td>0.068</td></tr>
-          <tr class="grp"><td>w/o BCR</td><td>16.70</td><td>88.4</td><td>0.353</td><td>0.066</td></tr>
-          <tr><td class="sub">w/o TG-Softmax</td><td>17.28</td><td>88.7</td><td>0.357</td><td>0.065</td></tr>
-          <tr><td class="sub">w/o TP-HardNeg</td><td>17.62</td><td>88.9</td><td>0.362</td><td>0.063</td></tr>
-        </tbody>
-      </table>
+  <section class="section tinted" id="results" aria-labelledby="results-title">
+    <div class="container chapter-inner">
+      <div class="section-head">
+        <div><p class="eyebrow">04 / Results</p><h2 id="results-title">Best on all four metrics.<br>On seen and unseen queries.</h2></div>
+        <p>Seven baselines are retrained on CompassAD with identical splits and settings. CompassNet leads on aIoU, AUC, SIM and MAE on both splits.</p>
+      </div>
+      <div class="results-layout">
+        <div class="table-card">
+          <table>
+            <caption class="sr-only">Table 1. Main results on CompassAD. Best in bold, second-best underlined. aIoU is the primary metric.</caption>
+            <thead>
+              <tr class="group-row"><th></th><th colspan="4" class="sep"><span>Test-Seen</span></th><th colspan="4" class="sep"><span>Test-Unseen</span></th></tr>
+              <tr><th scope="col">Method</th><th class="sep" scope="col">aIoU ↑</th><th scope="col">AUC ↑</th><th scope="col">SIM ↑</th><th scope="col">MAE ↓</th><th class="sep" scope="col">aIoU ↑</th><th scope="col">AUC ↑</th><th scope="col">SIM ↑</th><th scope="col">MAE ↓</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3D-SPS<span class="vt">CVPR 22</span></td><td class="sep">5.23</td><td>64.7</td><td>0.158</td><td>0.096</td><td class="sep">4.12</td><td>61.8</td><td>0.136</td><td>0.099</td></tr>
+              <tr><td>ReferTrans<span class="vt">NeurIPS 21</span></td><td class="sep">5.81</td><td>66.3</td><td>0.171</td><td>0.093</td><td class="sep">4.58</td><td>63.5</td><td>0.148</td><td>0.096</td></tr>
+              <tr><td>ReLA<span class="vt">CVPR 23</span></td><td class="sep">6.47</td><td>68.9</td><td>0.193</td><td>0.091</td><td class="sep">5.06</td><td>65.7</td><td>0.167</td><td>0.094</td></tr>
+              <tr><td>IAGNet<span class="vt">ICCV 23</span></td><td class="sep">7.64</td><td>72.4</td><td>0.214</td><td>0.086</td><td class="sep">6.07</td><td>68.4</td><td>0.186</td><td>0.089</td></tr>
+              <tr><td>GREAT<span class="vt">CVPR 25</span></td><td class="sep">9.23</td><td>75.7</td><td>0.237</td><td>0.082</td><td class="sep">7.31</td><td>72.0</td><td>0.209</td><td>0.085</td></tr>
+              <tr><td>PointRefer<span class="vt">CVPR 24</span></td><td class="sep">10.52</td><td>79.3</td><td>0.260</td><td>0.079</td><td class="sep">8.47</td><td>75.8</td><td>0.232</td><td>0.082</td></tr>
+              <tr><td>GLANCE<span class="vt">ICCV 25</span></td><td class="sep u">14.18</td><td class="u">87.5</td><td class="u">0.296</td><td class="u">0.077</td><td class="sep u">11.82</td><td class="u">85.2</td><td class="u">0.268</td><td class="u">0.075</td></tr>
+              <tr class="ours"><td>CompassNet (Ours)</td><td class="sep">18.20</td><td>89.2</td><td>0.368</td><td>0.061</td><td class="sep">15.36</td><td>87.4</td><td>0.339</td><td>0.059</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="result-callouts">
+          <div><strong>+4.02</strong><span>aIoU over GLANCE, the previous state of the art, on Test-Seen</span></div>
+          <div><strong>+3.54</strong><span>aIoU over GLANCE on the harder Test-Unseen split</span></div>
+          <div><strong>+28.3%</strong><span>relative aIoU gain over the strongest adapted baseline</span></div>
+        </div>
+      </div>
+      <figure class="paper-figure results-figure">
+        <a class="zoom" href="assets/fig/qualitative.webp" target="_blank" rel="noopener" title="Open full resolution">
+          <img src="assets/fig/qualitative.webp" srcset="assets/fig/qualitative-1200.webp 1200w, assets/fig/qualitative.webp 2399w" sizes="(max-width: 800px) 100vw, 1600px" width="2399" height="1554" loading="lazy" decoding="async" alt="Six queries, each shown as ground truth, CompassNet and GLANCE. Left: a chair and a bed under three intents. Right: knife and scissors, skateboard and surfboard, kettle and cup." />
+        </a>
+        <figcaption><b>Figure 4.</b> Each triplet shows ground truth (GT), CompassNet (Ours) and GLANCE (SOTA). Left: the same composition queried with different intents activates different objects and regions (chair seat vs. bed surface). Right: diverse confusing pairs (knife vs. scissors, skateboard vs. surfboard, kettle vs. cup). Red denotes higher affordance probability.</figcaption>
+      </figure>
+      <div class="ablation">
+        <div class="ablation-copy">
+          <span class="label">Ablation · Test-Seen</span>
+          <h3>Leakage across objects is the main failure</h3>
+          <p>Removing ICI costs 2.96 aIoU, the largest drop, which points to cross-object semantic leakage as the dominant failure mode. BCR adds a smaller but consistent gain: without TG-Softmax or TP-HardNeg, aIoU falls by 0.92 and 0.58.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <caption class="sr-only">Table 2. Ablation study on CompassNet, Test-Seen. All variants use identical training settings.</caption>
+            <thead><tr><th scope="col">Configuration</th><th scope="col">aIoU ↑</th><th scope="col">AUC ↑</th><th scope="col">SIM ↑</th><th scope="col">MAE ↓</th></tr></thead>
+            <tbody>
+              <tr class="ours"><td>CompassNet (Full)</td><td>18.20</td><td>89.2</td><td>0.368</td><td>0.061</td></tr>
+              <tr><td>Baseline (w/o ICI &amp; BCR)</td><td>13.80</td><td>87.2</td><td>0.290</td><td>0.079</td></tr>
+              <tr class="grp"><td>w/o ICI</td><td>15.24</td><td>87.8</td><td>0.311</td><td>0.073</td></tr>
+              <tr><td class="sub">w/o Background token</td><td>17.58</td><td>88.9</td><td>0.360</td><td>0.064</td></tr>
+              <tr><td class="sub">w/o Group relevance loss</td><td>17.26</td><td>88.6</td><td>0.352</td><td>0.066</td></tr>
+              <tr><td class="sub">w/o Gated propagation</td><td>16.93</td><td>88.5</td><td>0.343</td><td>0.068</td></tr>
+              <tr class="grp"><td>w/o BCR</td><td>16.70</td><td>88.4</td><td>0.353</td><td>0.066</td></tr>
+              <tr><td class="sub">w/o TG-Softmax</td><td>17.28</td><td>88.7</td><td>0.357</td><td>0.065</td></tr>
+              <tr><td class="sub">w/o TP-HardNeg</td><td>17.62</td><td>88.9</td><td>0.362</td><td>0.063</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-  </figure>
-</section>
+  </section>
 
-<section class="section" id="robot">
-  <div class="measure">
-    <h2>Real-world deployment</h2>
-    <p>CompassNet carries over to robotic grasping from a single RGB image. Depth Anything V2 estimates a metric depth map, which is back-projected into a workspace point cloud. Removing the support plane and clustering the remaining points gives per-object point clouds without category labels. CompassNet takes this composition together with the intent-driven instruction and predicts per-point affordances, AnyGrasp proposes grasp poses on the same point cloud, and the final grasp is chosen by the product of grasp confidence and predicted affordance.</p>
-  </div>
+  <section class="section dark-section" id="robot" aria-labelledby="robot-title">
+    <div class="container">
+      <div class="section-head light">
+        <div><p class="eyebrow">05 / Real-robot deployment</p><h2 id="robot-title">From one RGB image<br>to the intended grasp.</h2></div>
+        <p>Given only an implicit instruction, the robot grasps the intended object among confusing alternatives, working from partial-view pseudo point clouds.</p>
+      </div>
+      <figure class="robot-stage">
+        <a class="zoom shot" href="assets/fig/realrobot.webp" target="_blank" rel="noopener" title="Open full resolution">
+          <img src="assets/fig/realrobot.webp" srcset="assets/fig/realrobot-1200.webp 1200w, assets/fig/realrobot.webp 2381w" sizes="(max-width: 800px) 100vw, 1600px" width="2381" height="868" loading="lazy" decoding="async" alt="Two real-robot trials. Top: asked to cut a loaf of bread, the robot grasps the knife rather than the scissors. Bottom: asked to drive a nail into wood, it grasps the hammer among a wrench, a microphone and a baseball bat. Each row shows the robot, the camera view and the predicted affordance." />
+        </a>
+        <figcaption class="stage-caption">
+          <p class="task-eyebrow">Figure 5 / Real-world grasping</p>
+          <h3>Knife over scissors. Hammer over distractors.</h3>
+          <p>Each row shows the captured scene, CompassNet’s affordance prediction on the reconstructed point cloud (red = high probability) and the executed grasp. Activations stay on the correct handle and near zero elsewhere.</p>
+        </figcaption>
+      </figure>
+      <div class="pipeline">
+        <article><span>01 / Depth</span><h3>Metric depth</h3><p>Depth Anything V2 estimates a metric depth map from a single RGB image.</p></article>
+        <article><span>02 / Segment</span><h3>Object point clouds</h3><p>Removing the support plane and clustering gives per-object point clouds without category labels.</p></article>
+        <article><span>03 / Ground</span><h3>Intent to affordance</h3><p>CompassNet predicts per-point affordances from the composition and the instruction.</p></article>
+        <article><span>04 / Grasp</span><h3>Grasp selection</h3><p>AnyGrasp proposes grasps, and the final one maximizes grasp confidence times affordance.</p></article>
+      </div>
+    </div>
+  </section>
 
-  <figure class="fig wide">
-    <a href="assets/fig/realrobot.webp" target="_blank" rel="noopener" title="Open full resolution">
-      <img src="assets/fig/realrobot.webp" srcset="assets/fig/realrobot-1200.webp 1200w, assets/fig/realrobot.webp 2381w" sizes="(max-width: 760px) 100vw, 1120px" width="2381" height="868" loading="lazy" decoding="async" alt="Two real-robot trials. Top: asked to cut a loaf of bread, the robot grasps the knife rather than the scissors. Bottom: asked to drive a nail into wood, it grasps the hammer among a wrench, a microphone and a baseball bat. Each row shows the robot, the camera view and the predicted affordance." />
-    </a>
-    <figcaption><b>Figure 5.</b> Real-world robotic grasping in confusing multi-object compositions. Each row shows the captured scene, CompassNet’s affordance prediction on the reconstructed point cloud (red = high probability), and the executed grasp. Top: a cutting query selects the knife over scissors. Bottom: a hammering query selects the hammer over distractors.</figcaption>
-  </figure>
-</section>
+  <section class="section chapter outlook" id="outlook" aria-labelledby="outlook-title">
+    <div class="container chapter-inner">
+      <div class="chapter-heading"><p class="eyebrow">06 / Limitations and Future Work</p><span class="chapter-topic">Where CompassNet stops</span></div>
+      <h2 id="outlook-title">A step toward grasping by intent.<br><span class="accent">Two limits remain.</span></h2>
+      <div class="outlook-grid">
+        <article><span class="outlook-number">01</span><h3>Separable instances</h3><p>CompassNet assumes object instances are reasonably separable in 3D space. Under severe occlusion or tight stacking, instance-bounded grouping may span several objects and weaken the boundary constraints ICI relies on.</p></article>
+        <article><span class="outlook-number">02</span><h3>Dataset-bounded categories</h3><p>The object and affordance categories in CompassAD are bounded by the existing 3D affordance datasets its point clouds come from.</p></article>
+      </div>
+      <p class="outlook-closing">Next: generative 3D models to synthesize more diverse compositions.</p>
+    </div>
+  </section>
 
-<section class="section" id="bibtex">
-  <div class="measure">
-    <h2>BibTeX</h2>
-    <div class="bib">
-      <button class="copy" id="copy-bib" type="button">Copy</button>
+  <section class="citation" id="citation" aria-labelledby="citation-title">
+    <div class="container">
+      <div class="citation-inner">
+        <p class="eyebrow">Citation</p>
+        <h2 id="citation-title">Cite CompassAD</h2>
+        <div class="bib">
+          <button class="copy" id="copyBib" type="button">Copy</button>
 <pre id="bib">@inproceedings{Li2027CompassAD,
-  title     = {CompassAD: Intent-Driven 3D Affordance Grounding
-               in Functionally Competing Objects},
-  author    = {Li, Jingliang and Jia, Jindou and An, Tuo and
-               Zhou, Chuhao and Chen, Xiangyu and Shan, Shilin and
-               Ma, Boyu and Lyu, Bofan and Li, Gen and Yang, Jianfei},
+  title     = {CompassAD: Intent-Driven 3D Affordance Grounding in Functionally Competing Objects},
+  author    = {Li, Jingliang and Jia, Jindou and An, Tuo and Zhou, Chuhao and
+               Chen, Xiangyu and Shan, Shilin and Ma, Boyu and Lyu, Bofan and
+               Li, Gen and Yang, Jianfei},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }</pre>
+        </div>
+        <p class="contact">Contact: <a href="mailto:jinglian001@e.ntu.edu.sg">jinglian001@e.ntu.edu.sg</a> · <a href="mailto:gen.li@ntu.edu.sg">gen.li@ntu.edu.sg</a> · <a href="mailto:jianfei.yang@ntu.edu.sg">jianfei.yang@ntu.edu.sg</a></p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
 </main>
 
-<footer class="footer">
-  <div class="footer-inner wide">
-    <div>
-      <p>MARS Lab, Nanyang Technological University, Singapore</p>
-      <p>Contact: <a href="mailto:jinglian001@e.ntu.edu.sg">jinglian001@e.ntu.edu.sg</a>, <a href="mailto:gen.li@ntu.edu.sg">gen.li@ntu.edu.sg</a>, <a href="mailto:jianfei.yang@ntu.edu.sg">jianfei.yang@ntu.edu.sg</a></p>
-      <p>© 2026 The CompassAD authors · <a href="https://github.com/Lorenzo-0-0/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects" target="_blank" rel="noopener">GitHub</a></p>
-    </div>
-    <a class="hits" href="https://hits.sh/compassad-project-page.lorenzo.2026/" target="_blank" rel="noopener" aria-label="Visitor counter for this page">
-      <img src="https://hits.sh/compassad-project-page.lorenzo.2026.svg?view=today-total&amp;style=flat-square&amp;label=visitors&amp;color=1e40af&amp;labelColor=57534e" alt="Visits today / in total" height="20" />
-    </a>
+<footer>
+  <div class="container">
+    <span>CompassAD · Intent-Driven 3D Affordance Grounding in Functionally Competing Objects</span>
+    <span>MARS Lab, Nanyang Technological University · AAAI 2027</span>
+    <a class="hits" href="https://hits.sh/compassad-project-page.lorenzo.2026/" target="_blank" rel="noopener" aria-label="Visitor counter for this page"><img src="https://hits.sh/compassad-project-page.lorenzo.2026.svg?view=today-total&amp;style=flat-square&amp;label=visitors&amp;color=b75a2d&amp;labelColor=33485b" alt="Visits today / in total" height="20" /></a>
   </div>
 </footer>
 
 <script>
 (() => {
-  // The slim bar appears once the title has scrolled away and marks the
-  // section being read.
-  const bar = document.getElementById('topbar');
-  const title = document.querySelector('.title');
-  if (bar && title && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      bar.classList.toggle('is-shown', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(title);
+  const nav = document.getElementById('siteNav');
+  const progress = document.getElementById('progressBar');
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
 
-    const links = new Map(
-      [...bar.querySelectorAll('.topbar-nav a')].map(a => [a.getAttribute('href').slice(1), a])
-    );
+  // Reading progress
+  const onScroll = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (total > 0 ? scrollY / total * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Phone menu
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(links.classList.toggle('open')));
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Mark the section being read
+  if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        links.forEach(a => a.classList.remove('is-current'));
-        const a = links.get(e.target.id);
-        if (a) a.classList.add('is-current');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+      for (const e of entries) if (e.isIntersecting) {
+        links.querySelectorAll('a').forEach(a => {
+          if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    document.querySelectorAll('main section[id], #overview').forEach(s => spy.observe(s));
   }
 
   // Copy BibTeX
-  const btn = document.getElementById('copy-bib');
+  const btn = document.getElementById('copyBib');
   const bib = document.getElementById('bib');
-  if (btn && bib) {
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(bib.textContent);
-        btn.textContent = 'Copied';
-      } catch (err) {
-        const range = document.createRange();
-        range.selectNodeContents(bib);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        btn.textContent = 'Selected';
-      }
-      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
-    });
-  }
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(bib.textContent);
+      btn.textContent = 'Copied';
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNodeContents(bib);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Selected';
+    }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
 })();
 </script>
-
 </body>
 </html>
