@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500&family=Manrope:wght@500;600;700;800&display=swap" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 
 <body>
@@ -136,7 +136,7 @@
         <a class="plate zoom" href="assets/fig/teaser.webp" target="_blank" rel="noopener" title="View full resolution">
           <img src="assets/fig/teaser.webp" srcset="assets/fig/teaser-1200.webp 1200w, assets/fig/teaser.webp 2395w" sizes="(max-width: 860px) 100vw, 1440px" width="2395" height="1207" loading="lazy" decoding="async" alt="Six intent-driven queries over two compositions, a knife and scissors on the left and a bicycle and a motorcycle on the right, each with the predicted affordance region in red; the centre panel lists the benchmark size and shows the real-robot setup." />
         </a>
-        <figcaption><b>Figure 1.</b> Given a multi-object point cloud and a query that states an intent, CompassNet predicts a per-point affordance mask. The same composition yields different targets under different intents.</figcaption>
+        <figcaption><b>Figure 1.</b> One scene, different intents, different targets. Red marks where the object should be used.</figcaption>
       </figure>
     </div>
   </section>
@@ -147,9 +147,9 @@
       <div class="motivation-layout">
         <div class="motivation-copy">
           <h2 id="motivation-title">Two objects can cut.<span class="accent">Only one fits the intent.</span></h2>
-          <p class="lead">Told to “cut the cake,” a robot must take the knife over nearby scissors, although both afford cutting.</p>
-          <p>Existing 3D affordance methods sidestep this by evaluating isolated objects, often with the object named in the query.</p>
-          <div class="takeaway"><span class="label">The task</span><p>Predict a per-point affordance mask on the right object from implicit intent, and abstain when no object qualifies.</p></div>
+          <p class="lead">Asked to “cut the cake,” a robot should reach for the knife, not the scissors beside it. Both can cut.</p>
+          <p>Most 3D affordance work looks at one object at a time, and often names it in the query.</p>
+          <div class="takeaway"><span class="label">The task</span><p>Pick the right object from the intent alone, mark where to use it, and return nothing when no object fits.</p></div>
         </div>
 
         <div class="card task-card">
@@ -171,7 +171,7 @@
                 <msup><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><mi>N</mi></msup>
               </mrow>
             </math>
-            <p>One affordance probability per point; the target is empty when no object qualifies.</p>
+            <p>One probability per point. All zeros when nothing fits.</p>
           </div>
         </div>
       </div>
@@ -183,28 +183,28 @@
       <div class="chapter-heading"><p class="eyebrow"><span class="no">02</span><span class="sl">/</span>Method</p><span class="chapter-topic">CompassNet</span></div>
       <div class="section-head">
         <h2 id="method-title">Keep language inside each object.<br>Sharpen the confusable surfaces.</h2>
-        <p>ICI aligns language with geometry inside each object. BCR, used only in training, separates the target from confusable surfaces.</p>
+        <p>ICI matches the query to one object at a time. BCR, used only in training, separates the target from look-alike surfaces.</p>
       </div>
       <figure>
         <a class="plate zoom" href="assets/fig/method.webp" target="_blank" rel="noopener" title="View full resolution">
           <img src="assets/fig/method.webp" srcset="assets/fig/method-1200.webp 1200w, assets/fig/method.webp 2362w" sizes="(max-width: 860px) 100vw, 1440px" width="2362" height="1137" loading="lazy" decoding="async" alt="Architecture of CompassNet. Point cloud and text encoders feed Instance-bounded Cross Injection, with instance-bounded grouping, group-language cross-attention and gated group-to-point propagation, followed by a decoder; below, Bi-level Contrastive Refinement applies TG-Softmax and TP-HardNeg during training only." />
         </a>
-        <figcaption><b>Figure 3.</b> CompassNet. ICI groups points within each instance, cross-attends the groups to the query with a learnable background token, and gates the result back to the points. BCR adds TG-Softmax and TP-HardNeg during training only.</figcaption>
+        <figcaption><b>Figure 3.</b> CompassNet. ICI (top) works inside each object. BCR (bottom) is used only in training.</figcaption>
       </figure>
       <div class="method-notes">
         <div class="notes-ici">
           <p class="group-title">Instance-bounded Cross Injection <small>ICI</small></p>
           <div class="notes-row">
-            <article><span class="label">Step 01</span><h3>Instance-bounded grouping</h3><p>Group centers are sampled inside each instance, so no group crosses an object boundary.</p></article>
-            <article><span class="label">Step 02</span><h3>Group-language attention</h3><p>A learnable background token absorbs queries no object satisfies, which allows an empty mask.</p></article>
-            <article><span class="label">Step 03</span><h3>Gated propagation</h3><p>Each point pools its three nearest groups; a gate re-weights its features instead of injecting new ones.</p></article>
+            <article><span class="label">Step 01</span><h3>Instance-bounded grouping</h3><p>Points are grouped inside each object, so no group crosses a boundary.</p></article>
+            <article><span class="label">Step 02</span><h3>Group-language attention</h3><p>Groups attend to the query. A background token takes the queries nothing fits.</p></article>
+            <article><span class="label">Step 03</span><h3>Gated propagation</h3><p>Group features return to the points through a gate that re-weights them.</p></article>
           </div>
         </div>
         <div class="notes-bcr">
           <p class="group-title">Bi-level Contrastive Refinement <small>BCR · training only</small></p>
           <div class="notes-row">
-            <article><span class="label">Group level</span><h3>TG-Softmax</h3><p>Groups of one instance compete in a single softmax that favors those densest in affordance points.</p></article>
-            <article><span class="label">Point level</span><h3>TP-HardNeg</h3><p>A margin separates affordance points from the hardest negatives on confusable surfaces.</p></article>
+            <article><span class="label">Group level</span><h3>TG-Softmax</h3><p>Ranks the groups of an object against the query.</p></article>
+            <article><span class="label">Point level</span><h3>TP-HardNeg</h3><p>Suppresses confident false positives on look-alike surfaces.</p></article>
           </div>
         </div>
       </div>
@@ -233,8 +233,8 @@
         <div class="num"><div class="v">87,964</div><div class="k">Intent queries</div></div>
       </div>
       <div class="dataset-copy">
-        <div><span class="label">Compositions</span><p>Pairs come from synthetic CAD models and real-world scans. Distractors never share the pair’s target affordance, and randomized placement with permuted slots removes positional, scale and contextual shortcuts.</p></div>
-        <div><span class="label">Queries</span><p>Generated by GPT from positive and negative templates, filtered automatically, checked by six annotators, and kept only if GPT recovers the target from the query alone. Test-Unseen holds out phrasings never seen in training.</p></div>
+        <div><span class="label">Compositions</span><p>Objects come from CAD models and real scans. Distractors never share the pair’s affordance, and placement is randomized so position gives nothing away.</p></div>
+        <div><span class="label">Queries</span><p>Written by GPT, filtered, checked by six annotators, and kept only if the target can be recovered from the query alone. Test-Unseen uses phrasings never seen in training.</p></div>
       </div>
     </div>
   </section>
@@ -244,7 +244,7 @@
       <div class="chapter-heading"><p class="eyebrow"><span class="no">04</span><span class="sl">/</span>Results</p><span class="chapter-topic">Test-Seen and Test-Unseen</span></div>
       <div class="section-head">
         <h2 id="results-title">Best on all four metrics,<br>on seen and unseen queries.</h2>
-        <p>All seven baselines are retrained on CompassAD with identical splits and settings.</p>
+        <p>Seven baselines, all retrained on CompassAD under the same settings.</p>
       </div>
       <div class="results-layout">
         <div class="table-card">
@@ -268,22 +268,22 @@
           <p class="table-note"><b>Bold</b> best · <u>underlined</u> second best · aIoU is the primary metric</p>
         </div>
         <div class="result-callouts">
-          <div class="callout"><strong>+4.02</strong><span>aIoU over GLANCE, the previous best, on Test-Seen</span></div>
+          <div class="callout"><strong>+4.02</strong><span>aIoU over GLANCE on Test-Seen</span></div>
           <div class="callout"><strong>+3.54</strong><span>aIoU over GLANCE on Test-Unseen</span></div>
-          <div class="callout"><strong>+28.3%</strong><span>relative aIoU gain over the strongest baseline</span></div>
+          <div class="callout"><strong>+28.3%</strong><span>relative aIoU gain over the best baseline</span></div>
         </div>
       </div>
       <figure>
         <a class="plate zoom" href="assets/fig/qualitative.webp" target="_blank" rel="noopener" title="View full resolution">
           <img src="assets/fig/qualitative.webp" srcset="assets/fig/qualitative-1200.webp 1200w, assets/fig/qualitative.webp 2399w" sizes="(max-width: 860px) 100vw, 1440px" width="2399" height="1554" loading="lazy" decoding="async" alt="Six queries, each shown as ground truth, CompassNet and GLANCE. Left: a chair and a bed under three intents. Right: knife and scissors, skateboard and surfboard, kettle and cup." />
         </a>
-        <figcaption><b>Figure 4.</b> Ground truth, CompassNet and GLANCE for each query. Left: one composition under three intents. Right: knife vs. scissors, skateboard vs. surfboard, kettle vs. cup. Red marks higher affordance probability.</figcaption>
+        <figcaption><b>Figure 4.</b> Ground truth, ours and GLANCE. Left: one scene under three intents. Right: three other confusing pairs. Redder means more likely.</figcaption>
       </figure>
       <div class="ablation">
         <div class="ablation-copy">
           <span class="label">Ablation · Test-Seen</span>
           <h3>ICI matters most</h3>
-          <p>Removing ICI costs 2.96 aIoU, the largest drop, which points to cross-object leakage as the main failure. Without TG-Softmax or TP-HardNeg, aIoU falls by 0.92 and 0.58.</p>
+          <p>Without ICI, aIoU drops by 2.96, the largest loss. Without TG-Softmax or TP-HardNeg, it drops by 0.92 and 0.58.</p>
         </div>
         <div class="table-card">
           <table>
@@ -311,19 +311,19 @@
       <div class="chapter-heading"><p class="eyebrow"><span class="no">05</span><span class="sl">/</span>Real Robot</p><span class="chapter-topic">From a single RGB image</span></div>
       <div class="section-head">
         <h2 id="robot-title">From one RGB image<br>to the intended grasp.</h2>
-        <p>Given only an implicit instruction, the robot grasps the intended object among confusing alternatives.</p>
+        <p>The instruction never names an object. The robot still grasps the right one.</p>
       </div>
       <figure>
         <a class="plate zoom" href="assets/fig/realrobot.webp" target="_blank" rel="noopener" title="View full resolution">
           <img src="assets/fig/realrobot.webp" srcset="assets/fig/realrobot-1200.webp 1200w, assets/fig/realrobot.webp 2381w" sizes="(max-width: 860px) 100vw, 1440px" width="2381" height="868" loading="lazy" decoding="async" alt="Two real-robot trials. Top: asked to cut a loaf of bread, the robot grasps the knife rather than the scissors. Bottom: asked to drive a nail into wood, it grasps the hammer among a wrench, a microphone and a baseball bat. Each row shows the robot, the camera view and the predicted affordance." />
         </a>
-        <figcaption><b>Figure 5.</b> Knife over scissors (top) and hammer over distractors (bottom). Each row shows the scene, the affordance predicted on the reconstructed point cloud (red is high) and the executed grasp.</figcaption>
+        <figcaption><b>Figure 5.</b> Top: asked to cut bread, it takes the knife. Bottom: asked to drive a nail, it takes the hammer.</figcaption>
       </figure>
       <div class="pipeline">
         <article><span class="label">01 · Depth</span><h3>Metric depth</h3><p>Depth Anything V2 turns the RGB image into metric depth.</p></article>
-        <article><span class="label">02 · Segment</span><h3>Object point clouds</h3><p>Plane removal and clustering give per-object point clouds, without labels.</p></article>
-        <article><span class="label">03 · Ground</span><h3>Intent to affordance</h3><p>CompassNet predicts per-point affordances from the instruction.</p></article>
-        <article><span class="label">04 · Grasp</span><h3>Grasp selection</h3><p>AnyGrasp proposals are ranked by confidence times affordance.</p></article>
+        <article><span class="label">02 · Segment</span><h3>Object point clouds</h3><p>The table plane is removed and the rest is clustered into objects.</p></article>
+        <article><span class="label">03 · Ground</span><h3>Intent to affordance</h3><p>CompassNet marks where to grasp, given the instruction.</p></article>
+        <article><span class="label">04 · Grasp</span><h3>Grasp selection</h3><p>Of AnyGrasp’s proposals, the one with the highest confidence × affordance wins.</p></article>
       </div>
     </div>
   </section>
