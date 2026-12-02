@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500&family=Manrope:wght@500;600;700;800&display=swap" />
-<link rel="stylesheet" href="styles.css?v=5" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 
 <body>
@@ -87,7 +87,7 @@
       <span>Compass<span class="ad">AD</span></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Page sections">
-      <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#robot">Robot</a><a href="#outlook">Outlook</a><a href="#citation">Cite</a>
+      <a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#robot">Robot</a><a href="#citation">Cite</a>
     </nav>
     <a class="nav-github" href="https://github.com/Lorenzo-0-0/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.1c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -98,13 +98,13 @@
 
   <section class="hero">
     <div class="container">
-      <div class="hero-art" aria-hidden="true"><img src="assets/fig/key-art.webp" srcset="assets/fig/key-art-1200.webp 1200w, assets/fig/key-art.webp 1916w" sizes="(max-width: 860px) 100vw, 940px" width="1916" height="821" alt="" fetchpriority="high" decoding="async" /></div>
-      <p class="venue-chip">AAAI 2027</p>
+      <div class="hero-art" aria-hidden="true"><img src="assets/fig/key-art.webp" srcset="assets/fig/key-art-1200.webp 1200w, assets/fig/key-art.webp 1916w" sizes="(max-width: 860px) 90vw, 560px" width="1916" height="821" alt="" fetchpriority="high" decoding="async" /></div>
+      <p class="venue"><span>AAAI 2027</span></p>
       <div class="hero-wordmark" aria-label="CompassAD">Compass<span class="ad">AD</span></div>
       <h1>Intent-Driven 3D Affordance Grounding in Functionally Competing Objects</h1>
 
       <p class="authors">
-        <a class="name" href="https://jingliangli.com/" target="_blank" rel="noopener">Jingliang Li</a>,
+        <a class="name" href="https://jingliangli.com/" target="_blank" rel="noopener">Jingliang Li</a><sup class="mk">‡</sup>,
         <a class="name" href="https://jiajindou.github.io/" target="_blank" rel="noopener">Jindou Jia</a>,
         <a class="name" href="https://morpheus-an.github.io/" target="_blank" rel="noopener">Tuo An</a>,
         <a class="name" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=dzp5JpMAAAAJ" target="_blank" rel="noopener">Chuhao Zhou</a>,
@@ -112,10 +112,11 @@
         <a class="name" href="https://shanshilin.github.io/" target="_blank" rel="noopener">Shilin Shan</a>,
         <a class="name" href="https://ma-boyu.github.io/" target="_blank" rel="noopener">Boyu Ma</a>,
         <span class="name">Bofan Lyu</span>,
-        <a class="name" href="https://reagan1311.github.io/" target="_blank" rel="noopener">Gen Li</a><sup>†</sup>,
-        <a class="name" href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang</a><sup>†</sup>
+        <a class="name" href="https://reagan1311.github.io/" target="_blank" rel="noopener">Gen Li</a><sup class="mk">†</sup>,
+        <a class="name" href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang</a><sup class="mk">†</sup>
       </p>
-      <p class="affil">MARS Lab, Nanyang Technological University<small><sup>†</sup>Corresponding authors</small></p>
+      <p class="affil">MARS Lab, Nanyang Technological University</p>
+      <p class="marks"><span><b>‡</b>Project leader</span><span><b>†</b>Corresponding authors</span></p>
 
 
       <div class="btns">
@@ -142,7 +143,7 @@
 
   <section class="section ruled" id="motivation" aria-labelledby="motivation-title">
     <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">01</span>Motivation</p><span class="chapter-topic">Functionally competing objects</span></div>
+      <div class="chapter-heading"><p class="eyebrow"><span class="no">01</span><span class="sl">/</span>Motivation</p><span class="chapter-topic">Functionally competing objects</span></div>
       <div class="motivation-layout">
         <div class="motivation-copy">
           <h2 id="motivation-title">Two objects can cut.<span class="accent">Only one fits the intent.</span></h2>
@@ -179,7 +180,7 @@
 
   <section class="section tinted" id="method" aria-labelledby="method-title">
     <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">02</span>Method</p><span class="chapter-topic">CompassNet</span></div>
+      <div class="chapter-heading"><p class="eyebrow"><span class="no">02</span><span class="sl">/</span>Method</p><span class="chapter-topic">CompassNet</span></div>
       <div class="section-head">
         <h2 id="method-title">Keep language inside each object.<br>Sharpen the confusable surfaces.</h2>
         <p>ICI aligns language with geometry inside each object. BCR, used only in training, separates the target from confusable surfaces.</p>
@@ -212,7 +213,7 @@
 
   <section class="section" id="benchmark" aria-labelledby="benchmark-title">
     <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">03</span>Benchmark</p><span class="chapter-topic">The CompassAD dataset</span></div>
+      <div class="chapter-heading"><p class="eyebrow"><span class="no">03</span><span class="sl">/</span>Benchmark</p><span class="chapter-topic">The CompassAD dataset</span></div>
       <div class="section-head">
         <h2 id="benchmark-title">Thirty confusing pairs.<br>No object names in the queries.</h2>
         <p>Each composition holds one confusing pair and up to two distractors. Each query states an intent, never an object.</p>
@@ -240,14 +241,14 @@
 
   <section class="section tinted" id="results" aria-labelledby="results-title">
     <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">04</span>Results</p><span class="chapter-topic">Test-Seen and Test-Unseen</span></div>
+      <div class="chapter-heading"><p class="eyebrow"><span class="no">04</span><span class="sl">/</span>Results</p><span class="chapter-topic">Test-Seen and Test-Unseen</span></div>
       <div class="section-head">
         <h2 id="results-title">Best on all four metrics,<br>on seen and unseen queries.</h2>
         <p>All seven baselines are retrained on CompassAD with identical splits and settings.</p>
       </div>
       <div class="results-layout">
         <div class="table-card">
-          <table>
+          <table class="main-table">
             <caption class="sr-only">Table 1. Main results on CompassAD. Best in bold, second-best underlined. aIoU is the primary metric.</caption>
             <thead>
               <tr class="group-row"><th></th><th colspan="4" class="sep"><span>Test-Seen</span></th><th colspan="4" class="sep"><span>Test-Unseen</span></th></tr>
@@ -264,6 +265,7 @@
               <tr class="ours"><td>CompassNet (Ours)</td><td class="sep">18.20</td><td>89.2</td><td>0.368</td><td>0.061</td><td class="sep">15.36</td><td>87.4</td><td>0.339</td><td>0.059</td></tr>
             </tbody>
           </table>
+          <p class="table-note"><b>Bold</b> best · <u>underlined</u> second best · aIoU is the primary metric</p>
         </div>
         <div class="result-callouts">
           <div class="callout"><strong>+4.02</strong><span>aIoU over GLANCE, the previous best, on Test-Seen</span></div>
@@ -306,7 +308,7 @@
 
   <section class="section" id="robot" aria-labelledby="robot-title">
     <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">05</span>Real Robot</p><span class="chapter-topic">From a single RGB image</span></div>
+      <div class="chapter-heading"><p class="eyebrow"><span class="no">05</span><span class="sl">/</span>Real Robot</p><span class="chapter-topic">From a single RGB image</span></div>
       <div class="section-head">
         <h2 id="robot-title">From one RGB image<br>to the intended grasp.</h2>
         <p>Given only an implicit instruction, the robot grasps the intended object among confusing alternatives.</p>
@@ -326,19 +328,7 @@
     </div>
   </section>
 
-  <section class="section tinted outlook" id="outlook" aria-labelledby="outlook-title">
-    <div class="container chapter-inner">
-      <div class="chapter-heading"><p class="eyebrow"><span class="no">06</span>Limitations</p><span class="chapter-topic">And future work</span></div>
-      <h2 id="outlook-title">A step toward grasping by intent.<br><span class="accent">Two limits remain.</span></h2>
-      <div class="outlook-grid">
-        <article><span class="label">01</span><h3>Separable instances</h3><p>CompassNet assumes objects are reasonably separable in 3D. Under heavy occlusion or tight stacking, a group may span several objects and weaken the boundaries ICI relies on.</p></article>
-        <article><span class="label">02</span><h3>Dataset-bounded categories</h3><p>Objects and affordances are bounded by the 3D affordance datasets CompassAD draws on.</p></article>
-      </div>
-      <p class="outlook-closing">Next: generative 3D models to synthesize more diverse compositions.</p>
-    </div>
-  </section>
-
-  <section class="section" id="citation" aria-labelledby="citation-title">
+  <section class="section tinted" id="citation" aria-labelledby="citation-title">
     <div class="container">
       <div class="citation-inner">
         <p class="eyebrow">Citation</p>
