@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://jingliangli.com/CompassAD-Intent-Driven-3D-Affordance-Grounding-in-Functionally-Competing-Objects/sitemap.xml
